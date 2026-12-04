@@ -21,6 +21,9 @@ const props = withDefaults(
       | 'upload'
       | 'highlighter'
       | 'trash'
+      | 'play'
+      | 'branch'
+      | 'terminal'
     size?: number
   }>(),
   { size: 18 },
@@ -44,6 +47,9 @@ const paths: Record<string, string> = {
   upload: 'M12 21V9m0 0 4 4m-4-4-4 4M4 3h16',
   highlighter: 'M9 11l-4 4v4h7l4-4M13 7l4 4m-6-6 6 6',
   trash: 'M3 6h18M8 6V4h8v2m-9 0v14h10V6M10 11v5m4-5v5',
+  play: 'M8 5.5v13a1 1 0 0 0 1.5.87l11-6.5a1 1 0 0 0 0-1.74l-11-6.5A1 1 0 0 0 8 5.5Z',
+  branch: 'M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm12-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0a9 9 0 0 1-9 9',
+  terminal: 'm4 17 6-6-6-6M12 19h8',
 }
 
 const d = computed(() => paths[props.name] ?? paths.check)

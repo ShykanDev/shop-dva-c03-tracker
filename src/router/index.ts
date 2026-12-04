@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 const routes: RouteRecordRaw[] = [
-  { path: '/', redirect: '/checklist' },
+  { path: '/', redirect: '/consola' },
   {
     path: '/checklist',
     name: 'checklist',
@@ -28,6 +28,21 @@ const routes: RouteRecordRaw[] = [
     path: '/cierre',
     name: 'cierre',
     component: () => import('@/views/CierreView.vue'),
+  },
+  {
+    path: '/consola',
+    redirect: '/consola/paso-0',
+  },
+  {
+    path: '/consola/:pasoId',
+    name: 'consola',
+    component: () => import('@/views/ConsolaView.vue'),
+    props: true,
+  },
+  {
+    path: '/yaml',
+    name: 'yaml',
+    component: () => import('@/views/YamlView.vue'),
   },
   { path: '/:pathMatch(.*)*', redirect: '/checklist' },
 ]

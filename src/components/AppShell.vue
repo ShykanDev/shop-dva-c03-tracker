@@ -10,6 +10,12 @@ const { accionesCompletadas, promptsCompletados, porcentajeGlobal } = useTotales
 
 const tabs = computed(() => [
   {
+    to: '/consola',
+    label: 'Consola',
+    icon: 'terminal' as const,
+    activo: route.path.startsWith('/consola'),
+  },
+  {
     to: '/checklist',
     label: 'Checklist',
     icon: 'list' as const,
@@ -38,6 +44,12 @@ const tabs = computed(() => [
     label: 'Cierre',
     icon: 'flag' as const,
     activo: route.path.startsWith('/cierre'),
+  },
+  {
+    to: '/yaml',
+    label: 'YAML',
+    icon: 'branch' as const,
+    activo: route.path.startsWith('/yaml'),
   },
 ])
 </script>
@@ -80,14 +92,14 @@ const tabs = computed(() => [
         </div>
 
         <div class="flex items-end justify-between gap-4">
-          <nav class="flex gap-1" role="tablist" aria-label="Secciones">
+          <nav class="scrollbar-thin -mb-px flex max-w-full gap-1 overflow-x-auto" role="tablist" aria-label="Secciones">
             <RouterLink
               v-for="tab in tabs"
               :key="tab.to"
               :to="tab.to"
               role="tab"
               :aria-selected="tab.activo"
-              class="inline-flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-[12.5px] font-semibold transition-colors"
+              class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-t-lg border-b-2 px-3 py-2 text-[12.5px] font-semibold transition-colors"
               :class="
                 tab.activo
                   ? 'border-accent text-accent'
